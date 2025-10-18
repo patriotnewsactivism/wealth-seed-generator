@@ -1,32 +1,34 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { CheckCircle2, Zap } from "lucide-react";
+import { CheckCircle2, MessageSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Pricing = () => {
   const plans = [
     {
-      name: "Free",
+      name: "Starter",
       price: "$0",
-      description: "Perfect for getting started",
+      description: "Perfect for testing and small projects",
       features: [
-        "100 tasks per month",
-        "5 active workflows",
-        "Basic integrations",
+        "1 chatbot",
+        "100 conversations/month",
+        "Basic analytics",
+        "Web deployment",
         "Community support"
       ]
     },
     {
       name: "Pro",
-      price: "$29",
-      description: "For growing teams",
+      price: "$49",
+      description: "For growing businesses",
       features: [
-        "10,000 tasks per month",
-        "Unlimited workflows",
-        "Premium integrations",
-        "Priority support",
+        "10 chatbots",
+        "5,000 conversations/month",
         "Advanced analytics",
-        "Custom integrations"
+        "Multi-channel deployment",
+        "Priority support",
+        "Custom branding",
+        "Knowledge base integration"
       ],
       popular: true
     },
@@ -35,13 +37,13 @@ const Pricing = () => {
       price: "Custom",
       description: "For large organizations",
       features: [
-        "Unlimited tasks",
-        "Unlimited workflows",
-        "All integrations",
+        "Unlimited chatbots",
+        "Unlimited conversations",
+        "White-label solution",
         "Dedicated support",
         "SLA guarantee",
-        "Custom development",
-        "On-premise option"
+        "Custom AI models",
+        "On-premise deployment"
       ]
     }
   ];
@@ -53,13 +55,13 @@ const Pricing = () => {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
-              <Zap className="w-5 h-5 text-primary-foreground" />
+              <MessageSquare className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-bold text-xl">AutoMate</span>
+            <span className="font-bold text-xl">ChatMaker</span>
           </Link>
           <div className="flex items-center gap-4">
-            <Link to="/workflows">
-              <Button variant="ghost">Workflows</Button>
+            <Link to="/dashboard">
+              <Button variant="ghost">Dashboard</Button>
             </Link>
             <Link to="/templates">
               <Button variant="ghost">Templates</Button>
@@ -67,7 +69,9 @@ const Pricing = () => {
             <Link to="/pricing">
               <Button variant="ghost">Pricing</Button>
             </Link>
-            <Button className="gradient-primary">Get Started</Button>
+            <Link to="/auth">
+              <Button className="gradient-primary">Get Started</Button>
+            </Link>
           </div>
         </div>
       </nav>
@@ -127,15 +131,15 @@ const Pricing = () => {
           <h2 className="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
           <div className="space-y-6">
             <Card className="p-6">
-              <h3 className="text-lg font-semibold mb-2">Can I change plans later?</h3>
+              <h3 className="text-lg font-semibold mb-2">How is pricing calculated?</h3>
               <p className="text-muted-foreground">
-                Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately.
+                Pricing is based on the number of conversations your chatbots handle per month. A conversation includes all messages exchanged with a single visitor.
               </p>
             </Card>
             <Card className="p-6">
-              <h3 className="text-lg font-semibold mb-2">What payment methods do you accept?</h3>
+              <h3 className="text-lg font-semibold mb-2">Can I upgrade or downgrade?</h3>
               <p className="text-muted-foreground">
-                We accept all major credit cards, PayPal, and wire transfers for Enterprise plans.
+                Yes! You can change plans at any time. Upgrades are effective immediately, and downgrades take effect at your next billing cycle.
               </p>
             </Card>
             <Card className="p-6">
